@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Amerfoort Roleplay</title>
+  <meta name="description" content="Amerfoort Roleplay — FiveM server" />
+  <style>
+    :root{--accent:#6b8cff;--bg:#0f1724;--card:#0b1220;--muted:#9aa6c3;color-scheme:dark}
+    *{box-sizing:border-box}
+    body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial; background:linear-gradient(180deg,#071028 0%, #0b1220 100%); color:#e6eef8;}
+    header{display:flex;align-items:center;justify-content:space-between;padding:18px 28px;border-bottom:1px solid rgba(255,255,255,0.03);position:sticky;top:0;background:rgba(5,10,20,0.6);backdrop-filter:blur(6px);z-index:10}
+    .brand{display:flex;gap:12px;align-items:center}
+    .logo{width:48px;height:48px;border-radius:8px;background:linear-gradient(135deg,var(--accent),#4bb6ff);display:flex;align-items:center;justify-content:center;font-weight:700}
+    nav a{color:var(--muted);text-decoration:none;margin-left:18px}
+    nav a:hover{color:#fff}
+    .container{max-width:1100px;margin:36px auto;padding:0 20px}
+    .hero{display:flex;gap:28px;align-items:center}
+    .hero-left{flex:1}
+    h1{font-size:36px;margin:0 0 8px}
+    p.lead{color:var(--muted);margin:0 0 18px}
+    .cta{display:inline-block;background:var(--accent);color:#071028;padding:10px 16px;border-radius:8px;font-weight:600;text-decoration:none}
+    .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin-top:22px}
+    .card{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));padding:16px;border-radius:12px;border:1px solid rgba(255,255,255,0.03)}
+    .small{font-size:13px;color:var(--muted)}
+    /* Sections */
+    section{margin-top:28px}
+    .grid-2{display:grid;grid-template-columns:1fr 360px;gap:20px}
+    .rules li{margin:8px 0;padding-left:6px}
+    .staff{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px}
+    .staff .member{background:var(--card);padding:12px;border-radius:10px;text-align:center}
+    .member img{width:72px;height:72px;border-radius:999px;object-fit:cover;margin-bottom:8px}
+    footer{margin:40px 0 80px;color:var(--muted);text-align:center}
+    /* Responsive */
+    @media(max-width:900px){.grid-2{grid-template-columns:1fr}.hero{flex-direction:column;align-items:flex-start}.logo{width:44px;height:44px}}
+    /* simple status pill */
+    .status{display:inline-block;padding:6px 10px;border-radius:999px;font-weight:600}
+    .status.online{background:linear-gradient(90deg,#18b86a33,#18b86a22);color:#bff0d0;border:1px solid #1bb86a55}
+    .status.offline{background:linear-gradient(90deg,#ff5b5b22,#ff5b5b11);color:#ffd2d2;border:1px solid #ff5b5b55}
+    /* form */
+    .apply-form label{display:block;margin:8px 0 4px;color:var(--muted)}
+    .apply-form input,.apply-form textarea{width:100%;padding:10px;border-radius:8px;border:1px solid rgba(255,255,255,0.04);background:transparent;color:inherit}
+    .apply-form button{margin-top:10px}
+    .muted-block{color:var(--muted);font-size:13px}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <div class="logo">AR</div>
+      <div>
+        <div style="font-weight:700">Amerfoort Roleplay</div>
+        <div style="font-size:12px;color:var(--muted)">FiveM Roleplay community</div>
+      </div>
+    </div>
+    <nav>
+      <a href="#home">Home</a>
+      <a href="#rules">Regels</a>
+      <a href="#staff">Staff</a>
+      <a href="#apply">Solliciteer</a>
+      <a href="#status">Status</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <section id="home" class="hero">
+      <div class="hero-left">
+        <h1>Welkom bij <span style="color:var(--accent)">Amerfoort Roleplay</span></h1>
+        <p class="lead">Een gezellige en realistische FiveM roleplay-server — regels vriendelijk maar serieus, community-gericht en met actieve staff.</p>
+        <a class="cta" href="#join">Speel mee / Join</a>
+
+        <div class="cards" style="margin-top:18px">
+          <div class="card">
+            <div class="small">Server IP</div>
+            <div style="font-weight:700;margin-top:6px">IP.HIER:30120</div>
+            <div class="muted-block" style="margin-top:8px">Vervang met het echte IP adres, b.v. <code>play.amerfoort.nl:30120</code></div>
+          </div>
+          <div class="card">
+            <div class="small">Discord</div>
+            <div style="font-weight:700;margin-top:6px">discord.gg/voorbeeld</div>
+            <div class="muted-block" style="margin-top:8px">Voeg je Discord-link toe zodat spelers makkelijk contact leggen.</div>
+          </div>
+          <div class="card">
+            <div class="small">Spelers</div>
+            <div style="font-weight:700;margin-top:6px" id="players-count">-- online</div>
+            <div class="muted-block" style="margin-top:8px">Realtime spelersaantal (koppel je server API voor live data).</div>
+          </div>
+        </div>
+      </div>
+      <div style="width:360px">
+        <div class="card" style="padding:18px">
+          <div style="display:flex;justify-content:space-between;align-items:center">
+            <div>
+              <div class="small">Server status</div>
+              <div id="server-status" class="status offline" style="margin-top:6px">Offline</div>
+            </div>
+            <div style="text-align:right">
+              <div class="small">Verse events</div>
+              <div style="font-weight:700;margin-top:6px">Cars, Jobs, RP</div>
+            </div>
+          </div>
+          <div style="margin-top:12px" class="muted-block">Tip: plak hier een live widget of link naar je Discord voor instant updates.</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="rules">
+      <h2>Regels</h2>
+      <div class="grid-2">
+        <div>
+          <ul class="rules card" style="padding:18px;line-height:1.6">
+            <li><strong>1.</strong> Geen OOC in-character (houd OOC in de juiste kanalen).</li>
+            <li><strong>2.</strong> Respecteer andere spelers en staff.</li>
+            <li><strong>3.</strong> Geen cheaten, exploiten of griefing.</li>
+            <li><strong>4.</strong> Realistisch roleplay: geen onrealistische acties zonder goede reden.</li>
+            <li><strong>5.</strong> Volg aanwijzingen van staff op — zij hebben het laatste woord.</li>
+          </ul>
+        </div>
+        <aside class="card">
+          <h3 style="margin-top:0">Quick links</h3>
+          <div class="small">- Meld een speler (Discord) <br>- Rules full (link) <br>- Bans & Appeals</div>
+        </aside>
+      </div>
+    </section>
+
+    <section id="staff">
+      <h2>Staff</h2>
+      <div class="staff" style="margin-top:12px">
+        <div class="member">
+          <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=200&q=60" alt="Staff">
+          <div style="font-weight:700">Admin1</div>
+          <div class="small">Founder / Admin</div>
+        </div>
+        <div class="member">
+          <img src="https://images.unsplash.com/photo-1545996124-1b1ffb1b6a5a?auto=format&fit=crop&w=200&q=60" alt="Staff">
+          <div style="font-weight:700">Mod1</div>
+          <div class="small">Moderator</div>
+        </div>
+        <div class="member">
+          <img src="https://images.unsplash.com/photo-1547425260-76bcadfb4f2c?auto=format&fit=crop&w=200&q=60" alt="Staff">
+          <div style="font-weight:700">Dev1</div>
+          <div class="small">Developer</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="apply">
+      <h2>Solliciteer / Join</h2>
+      <div class="card apply-form" style="padding:18px;max-width:720px">
+        <div class="small">Wil je staff worden of meedoen als player? Vul het formulier in:</div>
+        <label>In-game naam</label>
+        <input id="iname" placeholder="Bijv. Mike_Ali" />
+        <label>Leeftijd</label>
+        <input id="age" placeholder="Bijv. 18" />
+        <label>Waarom wil je joinen?</label>
+        <textarea id="why" rows="4" placeholder="Kort beschrijven..."></textarea>
+        <button class="cta" id="applyBtn">Verstuur (demo)</button>
+        <div id="applyMsg" class="muted-block" style="margin-top:10px"></div>
+      </div>
+    </section>
+
+    <section id="status">
+      <h2>Server status & logs</h2>
+      <div class="card" style="padding:18px">
+        <div class="small">Actuele status</div>
+        <div style="margin-top:8px">IP: <code id="ip-display">IP.HIER:30120</code></div>
+        <div style="margin-top:8px">Status: <span id="status-text" class="status offline">Offline</span></div>
+        <div style="margin-top:12px" class="muted-block">Wil je een live status? Koppel een status-API of laat mij weten je server-IP en ik configureer een werkende ping widget.</div>
+      </div>
+    </section>
+
+    <footer>
+      <div>© Amerfoort Roleplay — gemaakt met liefde</div>
+      <div style="margin-top:8px" class="small">Tips: upload deze bestand als <code>index.html</code> naar GitHub Pages, Netlify of Vercel voor gratis hosting.</div>
+    </footer>
+  </main>
+
+  <script>
+    // Demo interactiviteit (client-side only)
+    document.getElementById('applyBtn').addEventListener('click', function(){
+      const name = document.getElementById('iname').value.trim();
+      const age = document.getElementById('age').value.trim();
+      const why = document.getElementById('why').value.trim();
+      const msg = document.getElementById('applyMsg');
+      if(!name || !age || !why){ msg.textContent = 'Vul alle velden in voordat je verzendt.'; return; }
+      // Demo: show submission text and a mailto link the server owner can use
+      const subject = encodeURIComponent('Sollicitatie: '+name+' ('+age+')');
+      const body = encodeURIComponent('Naam: '+name+'\nLeeftijd: '+age+'\nMotivatie:\n'+why);
+      msg.innerHTML = 'Klaar — klik <a href="mailto:jouremail@example.com?subject='+subject+'&body='+body+'">hier</a> om de sollicitatie per e-mail te versturen.';
+    });
+
+    // Simple fake server status demo — replace with your real status endpoint
+    function setStatus(online){
+      const el = document.getElementById('server-status');
+      const st = document.getElementById('status-text');
+      if(online){ el.className='status online'; el.textContent='Online'; st.className='status online'; st.textContent='Online'; document.getElementById('players-count').textContent = '12 online'; }
+      else { el.className='status offline'; el.textContent='Offline'; st.className='status offline'; st.textContent='Offline'; document.getElementById('players-count').textContent = '-- online'; }
+    }
+
+    // Example: try to fetch a (non-existing) status endpoint and fallback
+    (function(){
+      const ip = 'IP.HIER:30120';
+      document.getElementById('ip-display').textContent = ip;
+      // If you have an API that returns {online: true, players: 10} you can use it here
+      // fetch('https://status-api.example.com/amerfoort')
+      //   .then(r=>r.json()).then(data=>setStatus(data.online))
+      //   .catch(()=>setStatus(false));
+
+      // for demo show online after 1s
+      setTimeout(()=>setStatus(true),1000);
+    })();
+  </script>
+</body>
+</html>
